@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Character Counter</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 1s ease-in-out;
+}
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  outline: none;
+  resize: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,0.2);
+}
+textarea:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 10px #764ba2;
+}
+.counter {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+/* Progress Circle */
+.progress-ring {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 20px auto;
+}
+.progress-ring circle {
+  fill: none;
+  stroke-width: 8;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.3s ease;
+}
+.progress-ring text {
+  font-size: 14px;
+  fill: #fff;
+  dominant-baseline: middle;
+  text-anchor: middle;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2 style="color: #fff;">✨ Live Character Counter ✨</h2>
+  <textarea id="textInput" placeholder="Type your text here..."></textarea>
+  <div class="progress-ring">
+    <svg width="80" height="80">
+      <circle id="progressBg" stroke="#ffffff44" r="30" cx="40" cy="40" />
+      <circle id="progressBar" stroke="#00ffcc" r="30" cx="40" cy="40" stroke-linecap="round" />
+      <text x="40" y="42" id="progressText">0</text>
+    </svg>
+  </div>
+  <div class="counter">Characters: <span id="charCount">0</span></div>
+</div>
+
+<script>
+const textarea = document.getElementById('textInput');
+const counter = document.getElementById('charCount');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+
+const radius = 30;
+const circumference = 2 * Math.PI * radius;
+progressBar.setAttribute('stroke-dasharray', circumference);
+progressBar.setAttribute('stroke-dashoffset', circumference);
+
+const maxChars = 200; // You can change this limit
+
+textarea.addEventListener('input', () => {
+  let length = textarea.value.length;
+  counter.textContent = length;
+  progressText.textContent = length;
+
+  const percent = Math.min(length / maxChars, 1);
+  const offset = circumference - percent * circumference;
+  progressBar.setAttribute('stroke-dashoffset', offset);
+
+  // Change stroke color dynamically
+  if (percent < 0.5) {
+    progressBar.setAttribute('stroke', '#00ffcc');
+  } else if (percent < 0.8) {
+    progressBar.setAttribute('stroke', '#ffcc00');
+  } else {
+    progressBar.setAttribute('stroke', '#ff4444');
+  }
+});
+</script>
+</body>
+</html>
